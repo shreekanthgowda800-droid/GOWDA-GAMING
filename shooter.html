@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gowda Shooting Game</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color: #111;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            background: red;
+            padding: 20px;
+            font-size: 30px;
+        }
+
+        .game-area {
+            margin: 30px auto;
+            width: 600px;
+            height: 400px;
+            position: relative;
+            background-color: black;
+            border: 3px solid red;
+            overflow: hidden;
+        }
+
+        .target {
+            width: 80px;
+            height: 80px;
+            position: absolute;
+            cursor: pointer;
+        }
+
+        #score {
+            font-size: 22px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<header>🔫 Gowda Enemy Shooter</header>
+
+<h2>Shoot the Enemy 👾</h2>
+<div id="score">Score: 0</div>
+
+<div class="game-area" id="gameArea">
+    <img src="enemy.png" class="target" id="target">
+</div>
+
+<audio id="shootSound" src="shoot.mp3" preload="auto"></audio>
+
+<script>
+    let score = 0;
+    const target = document.getElementById("target");
+    const gameArea = document.getElementById("gameArea");
+    const shootSound = document.getElementById("shootSound");
+
+    function moveTarget() {
+        const x = Math.random() * (gameArea.clientWidth - 80);
+        const y = Math.random() * (gameArea.clientHeight - 80);
+        target.style.left = x + "px";
+        target.style.top = y + "px";
+    }
+
+    target.addEventListener("click", function () {
+        score++;
+        document.getElementById("score").innerText = "Score: " + score;
+
+        shootSound.pause();
+        shootSound.currentTime = 0;
+        shootSound.play();
+
+        moveTarget();
+    });
+
+    document.body.addEventListener("click", function () {
+        shootSound.play().then(() => {
+            shootSound.pause();
+            shootSound.currentTime = 0;
+        }).catch(() => {});
+    }, { once: true });
+
+    moveTarget();
+</script>
+
+</body>
+</html>
